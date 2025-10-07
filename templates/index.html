@@ -1,19 +1,18 @@
+<!DOCTYPE html>
+<html>
 <head>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
-
+  <title>MP3 Trimmer</title>
+</head>
 <body>
-    <div class="App">
-        <header class="App-header">
-            <img src="{{ url_for('static', filename='Octocat.png') }}" class="App-logo" alt="logo" />
-            <p>
-                GitHub Codespaces <span class="heart">♥️</span> Flask
-            </p>
-            <p class="small">
-                Edit <code>templates/index.html</code> and refresh to see your changes!
-            </p>
-        </header>
-    </div>
+  <h2>Upload MP3 and Trim</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Select MP3 file:</label><br>
+    <input type="file" name="mp3" accept=".mp3" required><br><br>
+    <label>Start time (seconds):</label><br>
+    <input type="number" name="start" required><br><br>
+    <label>End time (seconds):</label><br>
+    <input type="number" name="end" required><br><br>
+    <button type="submit">Trim and Download</button>
+  </form>
 </body>
-
 </html>
